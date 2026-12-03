@@ -41,7 +41,7 @@ public class ControleFinanceiro {
                     // Arrume 1: Verifique se 'valorReceita' é menor ou igual a zero.
                         // Se for, mostre uma mensagem de erro.
                         // Senão, some 'valorReceita' nas variáveis 'saldo' e 'totalReceitas' e avise que deu certo.
-                    
+
                     if (valorReceita <= 0) {
               
                     System.out.println("ERRO! sem saldo.");
@@ -68,6 +68,22 @@ public class ControleFinanceiro {
                         // - Subtraia 'valorDespesa' do 'saldo'
                         // - Some 'valorDespesa' em 'totalDespesas'
                         // - Adicione na lista: historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
+                    
+                    if (ValorDespesa <= 0){
+                        System.out.println("ERRO! valor invalido.");
+                        
+                         if (ValorDespesa > saldo){
+                            System.out.println("ERRO! saldo insuficiente.");
+                        
+                        } else {
+                            saldo = saldo - valorDespesa;
+                            totalDespesas = totalDespesas + valorDespesa;
+                                        
+                        }
+                    } else {
+                    
+                                            
+                    }
 
                     break;
 
