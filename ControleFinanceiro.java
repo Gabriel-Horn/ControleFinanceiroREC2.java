@@ -69,16 +69,16 @@ public class ControleFinanceiro {
                         // - Some 'valorDespesa' em 'totalDespesas'
                         // - Adicione na lista: historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
                     
-                    if (ValorDespesa <= 0){
+                    if (valorDespesa <= 0){
                         System.out.println("ERRO! valor invalido.");
                         
-                         if (ValorDespesa > saldo){
+                         if (valorDespesa > saldo){
                             System.out.println("ERRO! saldo insuficiente.");
                         
                         } else {
                             saldo = saldo - valorDespesa;
                             totalDespesas = totalDespesas + valorDespesa;
-                                        
+                            historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";         
                         }
                     } else {
                     
@@ -97,6 +97,15 @@ public class ControleFinanceiro {
 
                     // Arrume 3: Se 'valorMeta' <= 0, mostre erro.
                         // Senão, guarde 'valorMeta' na variável 'objetivoMeta' e mostre mensagem de sucesso.
+    
+                    if (valorMeta <= 0) {
+              
+                    System.out.println("ERRO! Meta não pode ser 0 ou valor negativo");
+
+                    } else {
+                    valorMeta = objetivoMeta;
+                    System.out.println("meta adicionada com sucesso!");
+                    }
 
                     break;
 
