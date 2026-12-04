@@ -47,7 +47,8 @@ public class ControleFinanceiro {
                     System.out.println("ERRO! sem saldo.");
 
                     } else {
-                    valorReceita = valorReceita + saldo + totalReceitas;
+                    saldo = saldo + valorReceita;
+                    totalReceitas = totalReceitas + valorReceita;
                     System.out.println("Saldo adicionado com sucesso!");
                     }
 
@@ -78,7 +79,8 @@ public class ControleFinanceiro {
                         } else {
                             saldo = saldo - valorDespesa;
                             totalDespesas = totalDespesas + valorDespesa;
-                            historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";         
+                            historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";    
+                            System.out.println("Valor adicionado com sucesso");        
                         }
                     } else {
                     
@@ -121,12 +123,26 @@ public class ControleFinanceiro {
                             // Senão:
                             // - Subtraia 'valorGuardar' do 'saldo'
                             // - Some 'valorGuardar' em 'guardadoMeta'
-                            // - Verifique se 'guardadoMeta' >= 'objetivoMeta' para dar os parabéns ao usuário!
+                            // - Verifique se 'guardadoMeta' >= 'objetivoMeta' para dar os parabéns ao usuário! 
+        
+                        if (valorGuardar <= 0) {
+              
+                            System.out.println("ERRO! Valor guardado nãom pode ser igual ou menor a zero.");
+                        
+                            if (valorGuardar > saldo) {
+              
+                            System.out.println("ERRO! Saldo insuficiente.");
+
+                        } else {
+                        saldo = saldo - valorGuardar;
+                        guardadoMeta = guardadoMeta - valorGuardar;
+                        
+                        }
 
                     }
                     break;
 
-                case 5: // Arrume 5: Calcule quanto falta para a meta e a porcentagem concluída:
+                case 5: // Arrume 5: Calcule quanto falta para a meta e a porcentagem concluída
 
                     break;
                 case 6:                    
